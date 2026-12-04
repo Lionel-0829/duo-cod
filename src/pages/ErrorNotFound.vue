@@ -1,19 +1,10 @@
 <template>
-  <div class="fullscreen bg-blue text-white text-center q-pa-md flex flex-center">
-    <div>
-      <div style="font-size: 30vh">404</div>
-
-      <div class="text-h2" style="opacity: 0.4">Oops. Nothing here...</div>
-
-      <q-btn
-        class="q-mt-xl"
-        color="white"
-        text-color="blue"
-        unelevated
-        to="/"
-        label="Go Home"
-        no-caps
-      />
-    </div>
-  </div>
+  <main class="page text-center">
+    <div class="text-h1 text-weight-bolder text-primary">404</div>
+    <h1 class="page-title">Esta página no existe</h1>
+    <p class="page-subtitle">
+      El enlace puede estar mal escrito o el contenido ya no está disponible.
+    </p>
+    <q-btn color="primary" unelevated label="Volver al inicio" to="/" />
+  </main>
 </template>
