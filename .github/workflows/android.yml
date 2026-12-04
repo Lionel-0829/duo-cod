@@ -31,7 +31,7 @@ jobs:
         working-directory: src-capacitor
 
       - name: Compilar Duo Cod
-        run: npx quasar build
+        run: npx quasar build -m capacitor -T android-
 
       - name: Agregar plataforma Android
         run: npx cap add android
