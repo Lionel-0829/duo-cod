@@ -1,0 +1,51 @@
+
+name: Generar APK Duo Cod
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Instalar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Instalar Capacitor
+        run: npm install
+        working-directory: src-capacitor
+
+      - name: Compilar proyecto Vue
+        run: npx quasar build
+
+      - name: Sincronizar Android
+        run: npx cap sync android
+        working-directory: src-capacitor
+
+      - name: Preparar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Generar APK
+        run: ./gradlew assembleDebug
+        working-directory: src-capacitor/android
+
+      - name: Descargar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Duo-Cod-APK
+          path: src-capacitor/android/app/build/outputs/apk/debug/app-debug.apk
