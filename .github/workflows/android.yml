@@ -18,16 +18,23 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
-      - name: Instalar dependencias
+      - name: Instalar dependencias principales
         run: npm install
 
-      - name: Instalar Capacitor
+      - name: Instalar dependencias de Capacitor
         run: npm install
         working-directory: src-capacitor
 
       - name: Compilar Duo Cod
         run: npx quasar build
+
+      - name: Agregar plataforma Android
+        run: |
+          npm install @capacitor/android
+          npx cap add android
+        working-directory: src-capacitor
 
       - name: Sincronizar Android
         run: npx cap sync android
