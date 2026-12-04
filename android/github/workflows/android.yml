@@ -20,21 +20,25 @@ jobs:
         with:
           node-version: 22
 
-      - name: Instalar dependencias
+      - name: Instalar dependencias principales
         run: npm install
 
-      - name: Instalar Capacitor
+      - name: Instalar dependencias de Capacitor
         run: npm install
         working-directory: src-capacitor
 
-      - name: Compilar proyecto Vue
+      - name: Crear proyecto Android
+        run: npx cap add android
+        working-directory: src-capacitor
+
+      - name: Compilar Duo Cod
         run: npx quasar build
 
       - name: Sincronizar Android
         run: npx cap sync android
         working-directory: src-capacitor
 
-      - name: Preparar Java
+      - name: Configurar Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -44,7 +48,7 @@ jobs:
         run: ./gradlew assembleDebug
         working-directory: src-capacitor/android
 
-      - name: Descargar APK
+      - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
           name: Duo-Cod-APK
